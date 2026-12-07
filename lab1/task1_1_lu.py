@@ -1,8 +1,3 @@
-"""Задача 1.1: LU-разложение с выбором ведущего элемента (по столбцу).
-
-Запуск: python task1_1_lu.py [путь_к_json]   (по умолчанию data/task1_1.json)
-"""
-
 import os
 import sys
 
@@ -11,17 +6,9 @@ from matrix_utils import (load_json, identity, mat_mul, mat_vec, permute_rows,
 
 
 def lu_decompose(matrix):
-    """Возвращает (lower, upper, permutation, swaps_count): lower·upper = P·A,
-    где строка i матрицы P·A = строка permutation[i] матрицы A.
-
-    Алгоритм Гаусса с частичным выбором: на шаге k ищем в столбце k (строки k..size-1)
-    элемент с наибольшим модулем, переставляем строки, затем зануляем элементы под диагональю;
-    множители исключения сохраняем в lower.
-    """
-
     size = len(matrix)
     upper = [[float(value) for value in row] for row in matrix]
-    lower = [[0.0] * size for _ in range(size)]
+    lower = [[0.0] * size for i in range(size)]
     permutation = list(range(size))
     swaps_count = 0
 
@@ -33,7 +20,7 @@ def lu_decompose(matrix):
 
         if pivot_row != k:
             upper[k], upper[pivot_row] = upper[pivot_row], upper[k]
-            lower[k], lower[pivot_row] = lower[pivot_row], lower[k]  # переставляем уже посчитанные множители
+            lower[k], lower[pivot_row] = lower[pivot_row], lower[k]
             permutation[k], permutation[pivot_row] = permutation[pivot_row], permutation[k]
             swaps_count += 1
 
@@ -51,8 +38,6 @@ def lu_decompose(matrix):
 
 
 def solve_lu(lower, upper, permutation, rhs):
-    """Решает Ax=b: L·y = P·b (прямой ход), U·x = y (обратный ход)."""
-
     size = len(lower)
     permuted_rhs = [rhs[permutation[i]] for i in range(size)]
     intermediate = [0.0] * size
@@ -69,8 +54,6 @@ def solve_lu(lower, upper, permutation, rhs):
 
 
 def determinant(upper, swaps_count):
-    """det A = (-1)^swaps_count · произведение диагонали upper (det L = 1)."""
-
     result = -1.0 if swaps_count % 2 else 1.0
 
     for i in range(len(upper)):
@@ -80,8 +63,6 @@ def determinant(upper, swaps_count):
 
 
 def inverse(lower, upper, permutation):
-    """Решаем A·X = E по столбцам: каждый столбец обратной матрицы — решение Ax = e_i."""
-
     size = len(lower)
     eye = identity(size)
     columns = [solve_lu(lower, upper, permutation, [eye[row][col] for row in range(size)]) for col in range(size)]

@@ -1,13 +1,3 @@
-"""Задача 1.5: QR-алгоритм нахождения собственных значений.
-
-Разложение A = Q·R строится отражениями Хаусхолдера (Q ортогональна, R верхнетреугольная).
-Итерации: A_0 = A, A_k = Q_k·R_k, A_{k+1} = R_k·Q_k (подобная матрица, спектр сохраняется).
-Матрица A_k стремится к форме, где вещественным собственным значениям соответствуют
-диагональные элементы, а комплексно-сопряжённой паре — блок 2x2 (его корни и есть пара).
-NumPy используется только для проверки собственных значений (разрешено условием).
-Запуск: python task1_5_qr.py [путь_к_json]   (по умолчанию data/task1_5.json)
-"""
-
 import cmath
 import math
 import os
@@ -19,8 +9,6 @@ MAX_ITERATIONS = 10000
 
 
 def householder_matrix(matrix, step):
-    """Матрица отражения H = E - 2·v·v^T/(v^T·v), обнуляющая столбец step под диагональю."""
-
     size = len(matrix)
     column = [matrix[i][step] for i in range(step, size)]
     column_norm = math.sqrt(sum(value ** 2 for value in column))
@@ -54,12 +42,6 @@ def qr_decompose(matrix):
 
 
 def extract_eigenvalues(matrix, epsilon):
-    """Собственные значения по блочной структуре матрицы или None, если структура ещё не установилась.
-
-    Столбец под диагональю мал (< epsilon) -> блок 1x1, значение = диагональный элемент.
-    Иначе -> блок 2x2, его собственные значения — корни λ² - tr·λ + det = 0 (возможно, комплексные).
-    """
-
     size = len(matrix)
     eigenvalues = []
     i = 0
@@ -91,10 +73,6 @@ def extract_eigenvalues(matrix, epsilon):
 
 
 def qr_algorithm(matrix, epsilon):
-    """Возвращает (итоговая матрица A_k, собственные значения, число итераций, история).
-    Остановка: структура установилась и собственные значения между соседними итерациями меняются меньше epsilon.
-    """
-
     current = [[float(value) for value in row] for row in matrix]
     previous_eigenvalues = None
     history = []
@@ -126,8 +104,6 @@ def format_complex(value, precision=6):
 
 
 def numpy_eigenvalues(matrix):
-    """Эталон для проверки (в этой задаче NumPy разрешён)."""
-
     try:
         import numpy
     except ImportError:

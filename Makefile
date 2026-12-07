@@ -1,6 +1,6 @@
 PYTHON = .venv/bin/python
 
-.PHONY: setup lab1 1.1 1.2 1.3 1.4 1.5
+.PHONY: setup lab1 1.1 1.2 1.3 1.4 1.5 2.1 2.1-plot 2.2 2.2-plot
 
 setup:
 	python3 -m venv .venv
@@ -22,3 +22,15 @@ setup:
 	cd lab1 && ../$(PYTHON) task1_5_qr.py
 
 lab1: 1.1 1.2 1.3 1.4 1.5
+
+2.1:
+	cd lab2 && ../$(PYTHON) task2_1_nonlinear.py
+
+2.1-plot:
+	cd lab2 && ../$(PYTHON) plot_task2_1.py
+
+2.2:
+	cd lab2 && ../$(PYTHON) task2_2_systems.py
+
+2.2-plot:
+	cd lab2 && ../$(PYTHON) plot_task2_2.py

@@ -1,5 +1,3 @@
-"""Общие вспомогательные функции для лабораторной №1 (чистый Python, без NumPy)."""
-
 import json
 
 
@@ -31,8 +29,6 @@ def mat_vec(matrix, vector):
 
 
 def permute_rows(matrix, permutation):
-    """Строка i результата = строка permutation[i] исходной матрицы (это P·A)."""
-
     return [matrix[source][:] for source in permutation]
 
 

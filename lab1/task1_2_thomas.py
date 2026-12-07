@@ -1,9 +1,3 @@
-"""Задача 1.2: метод прогонки (алгоритм Томаса) для трёхдиагональной СЛАУ.
-
-Матрица не хранится целиком: используются только три диагонали.
-Запуск: python task1_2_thomas.py [путь_к_json]   (по умолчанию data/task1_2.json)
-"""
-
 import os
 import sys
 
@@ -21,8 +15,6 @@ def check_input(lower_diagonal, main_diagonal, upper_diagonal, rhs):
 
 
 def is_diagonally_dominant(lower_diagonal, main_diagonal, upper_diagonal):
-    """Достаточное условие устойчивости прогонки: |b_i| >= |a_i| + |c_i| (и строгое хотя бы в одной строке)."""
-
     size = len(main_diagonal)
     strict_found = False
 
@@ -45,15 +37,6 @@ def is_diagonally_dominant(lower_diagonal, main_diagonal, upper_diagonal):
 
 
 def thomas_coefficients(lower_diagonal, main_diagonal, upper_diagonal, rhs):
-    """Прямой ход: возвращает прогоночные коэффициенты alpha, beta и знаменатели denominators.
-
-    x_i = alpha_i · x_{i+1} + beta_i, где
-        denominator_i = b_i + a_i · alpha_{i-1}
-        alpha_i = -c_i / denominator_i
-        beta_i = (d_i - a_i · beta_{i-1}) / denominator_i
-    Для первой строки a_1 = 0, для последней c_n = 0 (alpha_n = 0).
-    """
-
     size = len(main_diagonal)
     alpha = [0.0] * size
     beta = [0.0] * size
@@ -69,15 +52,13 @@ def thomas_coefficients(lower_diagonal, main_diagonal, upper_diagonal, rhs):
         if abs(denominators[i]) < 1e-12:
             raise ValueError(f"Нулевой знаменатель в строке {i + 1}: метод прогонки неприменим")
 
-        alpha[i] = -upper_value / denominators[i] + 0.0  # + 0.0 убирает «-0.0» в последней строке
+        alpha[i] = -upper_value / denominators[i] + 0.0
         beta[i] = (rhs[i] - lower_value * previous_beta) / denominators[i]
 
     return alpha, beta, denominators
 
 
 def thomas_back_substitution(alpha, beta):
-    """Обратный ход: x_n = beta_n, затем x_i = alpha_i · x_{i+1} + beta_i."""
-
     size = len(alpha)
     solution = [0.0] * size
     solution[size - 1] = beta[size - 1]
@@ -89,8 +70,6 @@ def thomas_back_substitution(alpha, beta):
 
 
 def residual_norm(lower_diagonal, main_diagonal, upper_diagonal, rhs, solution):
-    """max|Ax - d|, считается по трём диагоналям, без построения матрицы."""
-
     size = len(main_diagonal)
     worst = 0.0
 

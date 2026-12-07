@@ -1,14 +1,3 @@
-"""Задача 1.4: метод вращений Якоби для симметрической матрицы.
-
-На каждой итерации обнуляется наибольший по модулю внедиагональный элемент a[i][j]
-преобразованием подобия A' = U^T · A · U, где U — матрица вращения на угол phi:
-    U[i][i] = U[j][j] = cos(phi),  U[i][j] = -sin(phi),  U[j][i] = sin(phi),
-    tan(2·phi) = 2·a[i][j] / (a[i][i] - a[j][j]).
-Накапливаем V = U_1 · U_2 · ... — столбцы V являются собственными векторами.
-Остановка: sqrt(сумма квадратов внедиагональных элементов выше диагонали) < epsilon.
-Запуск: python task1_4_jacobi.py [путь_к_json]   (по умолчанию data/task1_4.json)
-"""
-
 import math
 import os
 import sys
@@ -44,8 +33,6 @@ def off_diagonal_norm(matrix):
 
 
 def find_pivot(matrix):
-    """Индексы (i, j), i < j, наибольшего по модулю внедиагонального элемента."""
-
     size = len(matrix)
     best_row, best_col = 0, 1
 
@@ -76,8 +63,6 @@ def rotation_matrix(matrix, row, col):
 
 
 def jacobi(matrix, epsilon):
-    """Возвращает (диагональная матрица, матрица собственных векторов V, число итераций, история)."""
-
     current = [[float(value) for value in row] for row in matrix]
     vectors = identity(len(matrix))
     history = []

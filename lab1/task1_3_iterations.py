@@ -1,11 +1,3 @@
-"""Задача 1.3: метод простых итераций и метод Зейделя.
-
-Система Ax = b приводится к виду x = beta·x + c, где
-    beta[i][j] = -a[i][j] / a[i][i]  (i != j),  beta[i][i] = 0,
-    c[i] = b[i] / a[i][i].
-Запуск: python task1_3_iterations.py [путь_к_json]   (по умолчанию data/task1_3.json)
-"""
-
 import os
 import sys
 
@@ -34,8 +26,6 @@ def reduce_to_iterative_form(matrix, rhs):
 
 
 def upper_part(beta):
-    """Верхний треугольник матрицы beta (j > i) — нужен для оценки погрешности метода Зейделя."""
-
     size = len(beta)
 
     return [[beta[i][j] if j > i else 0.0 for j in range(size)] for i in range(size)]
@@ -48,8 +38,6 @@ def simple_iteration_step(beta, free_terms, previous):
 
 
 def seidel_step(beta, free_terms, previous):
-    """Новые компоненты x_j (j < i) используются сразу, как только они вычислены."""
-
     size = len(beta)
     current = previous[:]
 
@@ -60,11 +48,6 @@ def seidel_step(beta, free_terms, previous):
 
 
 def iterate(step, beta, free_terms, error_factor, epsilon):
-    """Общий цикл. Остановка по апостериорной оценке:
-    ||x_k - x*|| <= error_factor · ||x_k - x_{k-1}|| < epsilon.
-    Начальное приближение x_0 = c. Возвращает (решение, число итераций, история).
-    """
-
     current = free_terms[:]
     history = [(0, current[:], None)]
 
