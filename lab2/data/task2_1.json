@@ -1,0 +1,12 @@
+{
+  "function": "x*exp(x) + x**2 - 1",
+  "derivative": "exp(x)*(1 + x) + 2*x",
+  "second_derivative": "exp(x)*(2 + x) + 2",
+  "iteration_function": "1/(exp(x) + x)",
+  "iteration_function_derivative": "-(exp(x) + 1)/(exp(x) + x)**2",
+  "interval": [0.4, 0.6],
+  "initial_approximation": 0.6,
+  "epsilon": 0.0001,
+  "epsilon_study": [1e-2, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12],
+  "plot_range": [0.0, 1.5]
+}
